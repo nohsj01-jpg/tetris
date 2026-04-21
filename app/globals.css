@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #ffffff;
+  --accent: #bc13fe;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --neon-shadow: 0 0 10px rgba(188, 19, 254, 0.5), 0 0 20px rgba(188, 19, 254, 0.3);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent: var(--accent);
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
 }
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.neon-text {
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8), 0 0 10px var(--accent);
+}
+
+.neon-border {
+  box-shadow: var(--neon-shadow);
+  border-color: var(--accent);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s infinite ease-in-out;
+}
+
+/* Tetromino Colors */
+.cell-empty { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); }
+.cell-I { background: #00f0f0; box-shadow: 0 0 8px #00f0f0; border: 1px solid rgba(255, 255, 255, 0.5); }
+.cell-J { background: #0000f0; box-shadow: 0 0 8px #0000f0; border: 1px solid rgba(255, 255, 255, 0.5); }
+.cell-L { background: #f0a000; box-shadow: 0 0 8px #f0a000; border: 1px solid rgba(255, 255, 255, 0.5); }
+.cell-O { background: #f0f000; box-shadow: 0 0 8px #f0f000; border: 1px solid rgba(255, 255, 255, 0.5); }
+.cell-S { background: #00f000; box-shadow: 0 0 8px #00f000; border: 1px solid rgba(255, 255, 255, 0.5); }
+.cell-T { background: #a000f0; box-shadow: 0 0 8px #a000f0; border: 1px solid rgba(255, 255, 255, 0.5); }
+.cell-Z { background: #f00000; box-shadow: 0 0 8px #f00000; border: 1px solid rgba(255, 255, 255, 0.5); }
